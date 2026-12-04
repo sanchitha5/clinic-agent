@@ -1,0 +1,9 @@
+{
+  "name": "clinic-portal",
+  "version": "3.0.0",
+  "description": "Patient portal with login, dashboard, AI voice assistant, appointments and email reminders.",
+  "main": "server.js",
+  "scripts": { "start": "node --env-file=.env server.js", "test": "node test/logic.test.js" },
+  "engines": { "node": ">=20.6" },
+  "dependencies": { "better-sqlite3": "^11.5.0", "express": "^4.19.2", "nodemailer": "^6.9.16" }
+}

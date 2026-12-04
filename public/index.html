@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sunrise Family Clinic – Patient Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f9fe;--card:#fff;--ink:#16263d;--muted:#64748b;--line:#e3ebf6;--blue:#2f6df6;--blue-2:#e9f0ff;--blue-ink:#1d4ed8;--ok:#15803d;--ok-bg:#e8f6ee;--bad:#b42318;--bad-bg:#fdeceb;--warn:#a15c07;--warn-bg:#fff4e0;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 "Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif}
+h1{font-size:1.6rem;margin:0 0 .25rem;font-weight:700}h2{font-size:1.1rem;margin:0 0 .75rem;font-weight:600}h3{margin:0;font-size:1rem}
+p{margin:0}.muted{color:var(--muted)}.err{color:var(--bad)}
+button,input,select{font:inherit}
+input,select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+label{display:block;font-weight:500;font-size:.9rem;margin:.9rem 0 .3rem}
+button{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:.6rem 1.1rem;border-radius:10px;font-weight:600;cursor:pointer}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button.danger{color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #9db9fb;outline-offset:2px}
+.layout{display:grid;grid-template-columns:15rem 1fr;min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:1.5rem 1rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{font-weight:700;color:var(--blue-ink);padding:0 .6rem 1.25rem;font-size:1.05rem}
+.side a{display:block;padding:.6rem .8rem;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:500;margin-bottom:.2rem}
+.side a.on{background:var(--blue-2);color:var(--blue-ink)}
+.side .out{margin-top:auto}
+main{padding:2rem clamp(1rem,4vw,2.5rem);max-width:60rem;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.15rem}
+.hero{background:var(--blue);color:#fff;border-radius:var(--r);padding:1.4rem;margin:1.25rem 0}
+.hero .muted{color:#dbe6ff}.hero button{background:#fff;color:var(--blue-ink);border:0;margin-top:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.9rem;margin:1.25rem 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1rem;text-decoration:none;color:var(--ink);font-weight:600;display:block}
+.tile span{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:.2rem}
+.tile:hover{border-color:var(--blue)}
+.list{display:grid;gap:.75rem}
+.appt{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+.chip{font-size:.78rem;font-weight:600;padding:.15rem .6rem;border-radius:99px;background:var(--blue-2);color:var(--blue-ink)}
+.chip.booked,.chip.completed{background:var(--ok-bg);color:var(--ok)}.chip.pending{background:var(--warn-bg);color:var(--warn)}.chip.cancelled{background:var(--bad-bg);color:var(--bad)}
+.tabs{display:flex;gap:.4rem;margin:1rem 0}.tabs button[aria-pressed=true]{background:var(--blue-2);color:var(--blue-ink);border-color:var(--blue-2)}
+.slots{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.slots button{padding:.45rem .8rem}.slots button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.form{max-width:26rem}
+.auth{min-height:100vh;display:grid;place-items:center;padding:1rem}.auth .card{width:100%;max-width:25rem;padding:1.75rem}
+.orb{width:9rem;height:9rem;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#7aa5ff,var(--blue));color:#fff;font-size:1rem;box-shadow:0 0 0 12px var(--blue-2);margin:1.5rem auto;display:block}
+.orb.live{animation:pulse 1.6s ease-in-out infinite;background:radial-gradient(circle at 35% 30%,#ff8a80,#d93025);box-shadow:0 0 0 12px #fde7e5}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.orb.live{animation:none}}
+.center{text-align:center}
+.log{max-height:16rem;overflow:auto;margin-top:1rem;text-align:left}
+.msg{margin:.4rem 0;padding:.5rem .8rem;border-radius:12px;max-width:85%;background:var(--blue-2)}.msg.user{background:#f1f5f9;margin-left:auto}.msg.interim{opacity:.7}
+dialog{border:1px solid var(--line);border-radius:var(--r);padding:1.25rem;max-width:26rem;width:92vw}dialog::backdrop{background:#16263d66}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+@media (max-width:48rem){.layout{grid-template-columns:1fr}.side{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;padding:.4rem;z-index:5;border-top:1px solid var(--line);border-right:0;justify-content:space-around}
+ .brand,.side .out{display:none}.side a{margin:0;padding:.5rem .6rem;font-size:.8rem}main{padding-bottom:5.5rem}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<script src="https://unpkg.com/@omnidim-ai/client"></script>
+<script src="app.js"></script>
+</body>
+</html>
